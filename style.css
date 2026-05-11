@@ -1,0 +1,167 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#0f172a;
+  overflow:hidden;
+}
+
+/* 🔔 TEXTO INICIAL */
+.hint{
+  position:absolute;
+  top:30px;
+  color:white;
+  font-size:14px;
+  opacity:0.8;
+}
+
+/* ENVELOPE */
+.envelope{
+  position:relative;
+  width:420px;
+  height:260px;
+}
+
+/* BASE */
+.envelope-base{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:linear-gradient(135deg,#facc15,#eab308);
+  border-radius:18px;
+}
+
+/* TAMPA */
+.flap{
+  position:absolute;
+  width:100%;
+  height:140px;
+  background:#fde68a;
+  clip-path: polygon(0 0,50% 100%,100% 0);
+  transform-origin:top;
+  transition:0.8s ease;
+  z-index:3;
+}
+
+/* CARTA */
+.letter{
+  position:absolute;
+  left:50%;
+  top:0;
+
+  transform:translate(-50%,110%);
+
+  width:92%;
+  background:#fff;
+  border-radius:16px;
+  padding:16px;
+
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+
+  opacity:0;
+  transition:0.8s ease;
+
+  z-index:2;
+}
+
+/* ABRIR */
+.envelope.open .flap{
+  transform:rotateX(180deg);
+}
+
+.envelope.open .letter{
+  transform:translate(-50%,-10%);
+  opacity:1;
+}
+
+/* 🎯 TEXTO CENTRALIZADO */
+.center-text{
+  text-align:center;
+}
+
+.center-text h1{
+  font-size:20px;
+}
+
+.info{
+  font-size:13px;
+  color:#374151;
+}
+
+/* FORMULÁRIO (NA FRENTE DE TUDO) */
+.form-area{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+
+  position:relative;
+  z-index:10;
+}
+
+/* INPUT */
+input{
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  background:#f3f4f6;
+  font-size:13px;
+  outline:none;
+}
+
+/* BOTÃO */
+button{
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  background:#facc15;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* MENSAGEM */
+#message{
+  font-size:12px;
+  color:#ef4444;
+  text-align:center;
+}
+
+/* SUCESSO */
+.success{
+  position:fixed;
+  inset:0;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+  background:rgba(15,23,42,0.95);
+  color:white;
+
+  opacity:0;
+  transform:scale(0.7);
+  transition:0.6s ease;
+
+  z-index:9999;
+  pointer-events:none;
+}
+
+.success.active{
+  opacity:1;
+  transform:scale(1);
+}
+
+/* OCULTAR HINT QUANDO ABRIR */
+.envelope.open ~ .hint{
+  opacity:0;
+}
